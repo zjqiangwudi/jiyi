@@ -81,7 +81,7 @@ jobs:
               if p.name in forbidden_files:
                   errors.append(f'Forbidden file present: {p}')
                   continue
-              if p.suffix.lower() in {'.png', '.jpg', '.jpeg', '.jar', '.apk', '.zip', '.svg'}:
+              if p.suffix.lower() in {'.png', '.jpg', '.jpeg', '.gif', '.jar', '.apk', '.zip', '.svg'}:
                   continue
               data = p.read_bytes()
               for pat in patterns:

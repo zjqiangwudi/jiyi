@@ -11,6 +11,7 @@
   </p>
   <p>
     <a href="https://github.com/zjqiangwudi/jiyi/releases">下载安装包 (Releases)</a> ·
+    <a href="#宣传短片预览">宣传短片</a> ·
     <a href="#界面预览">界面预览</a> ·
     <a href="#核心功能">核心功能</a> ·
     <a href="#外部密钥与第三方服务配置">外部密钥配置</a> ·
@@ -21,6 +22,16 @@
 </div>
 
 > **项目状态**：当前版本为 **Android `1.0.0` / 电脑与 NAS 服务 `1.0.0`**。项目**不提供官方托管社区、不内置任何作者个人 API Key、也没有上架应用商店**；每位部署者使用自己的服务器与第三方服务凭据，数据留在自己的设备上。最新预编译 APK 与服务端包可直接前往 [GitHub Releases](https://github.com/zjqiangwudi/jiyi/releases) 下载。
+
+---
+
+## 宣传短片预览
+
+<div align="center">
+  <img src="docs/images/promo-preview.gif" width="760" alt="迹忆 v1.0 开源宣传短片精华预览">
+  <br>
+  <sub>徒步轨迹记录 · 沿途照片地图 · 本地电脑 / NAS 私有云端照片墙 · 三层隐私隔离 · 三步快速部署（画面风景均为演示素材）</sub>
+</div>
 
 ---
 
