@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build APK & Publish Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          channel: 'stable'
+          cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: desktop_server/requirements-lock.txt
+
+      - name: Configure optional Android release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+        shell: bash
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEY_PROPERTIES" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/jiyi-release.jks
+            printf '%s\n' "$ANDROID_KEY_PROPERTIES" > android/key.properties
+            echo "Release signing configured from GitHub Secrets."
+          else
+            echo "No release signing secrets configured; Gradle will fall back to debug signing."
+          fi
+
+      - name: Run Flutter checks
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Run Python server tests
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install -r desktop_server/requirements-lock.txt
+          python -m unittest discover -s desktop_server -p "test_*.py" -v
+
+      - name: Build Android Release APK
+        run: |
+          flutter build apk --release --target-platform android-arm,android-arm64
+
+      - name: Package release artifacts
+        id: pkg
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(grep -E '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')"
+          fi
+          mkdir -p dist
+          APK_NAME="jiyi-android-v${VERSION}.apk"
+          SERVER_NAME="jiyi-server-v${VERSION}.zip"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/${APK_NAME}"
+          python tools/export_source.py --computer
+          cp "交付/迹忆-电脑存储-${VERSION}.zip" "dist/${SERVER_NAME}"
+          (cd dist && sha256sum "${APK_NAME}" "${SERVER_NAME}" > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: jiyi-release-${{ steps.pkg.outputs.tag }}
+          path: dist/
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag }}
+          name: 迹忆 Jiyi ${{ steps.pkg.outputs.tag }}
+          generate_release_notes: true
+          body: |
+            ## 迹忆 · Jiyi ${{ steps.pkg.outputs.tag }}
+
+            面向熟人小圈子的自托管 Android 徒步记录与照片手记：本地记录轨迹与沿途瞬间，私密备份到自己的电脑或 NAS，再按需选择内容分享给朋友。
+
+            ### 发布文件说明
+            - **`jiyi-android-${{ steps.pkg.outputs.tag }}.apk`**：Android 安装包（支持 Android 7.0+，`arm64-v8a` / `armeabi-v7a`）。**不内置任何作者个人 API Key**，安装后请在 App 内 **「我的 → 地图配置」** 填写自己的高德 Android Key（页面内可直接复制包名与 SHA1）。
+            - **`jiyi-server-${{ steps.pkg.outputs.tag }}.zip`**：电脑／NAS 服务端精简运行包（也支持直接拉取源码后执行 `docker compose up -d --build`）。
+            - **`SHA256SUMS.txt`**：发布文件 SHA-256 校验值。
+
+            > **签名提示**：未在仓库 Secrets 中配置正式签名密钥（`ANDROID_KEYSTORE_BASE64` 与 `ANDROID_KEY_PROPERTIES`）时，自动构建产物回退使用临时调试签名；后续若切换正式签名通常无法覆盖安装旧包，请先在服务端做好数据备份。
+          files: |
+            dist/jiyi-android-v*.apk
+            dist/jiyi-server-v*.zip
+            dist/SHA256SUMS.txt

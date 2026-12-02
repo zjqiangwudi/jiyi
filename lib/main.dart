@@ -651,7 +651,7 @@ class _MapHomeState extends State<MapHome> with WidgetsBindingObserver {
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: const Text(
-                  'DEMO 0.16.2',
+                  'v1.0.0',
                   style: TextStyle(
                     fontSize: 10,
                     color: forest,
@@ -1719,7 +1719,7 @@ class MyRecordsPage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const Text(
-                '迹忆 Demo 0.16.2\n本机记录默认私密。支持桌面小组件、电脑／NAS 备份恢复、圈内发现、评论回复和路线手记。',
+                '迹忆 1.0.0\n本机记录默认私密。支持桌面小组件、电脑／NAS 备份恢复、圈内发现、评论回复和路线手记。',
                 style: TextStyle(fontSize: 12, height: 1.7),
               ),
               TextButton(

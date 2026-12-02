@@ -1,6 +1,6 @@
-# 迹忆电脑／NAS 服务 0.16.2
+# 迹忆电脑／NAS 服务 1.0.0
 
-为 Android 0.16.x 提供账号、备份恢复、发现、账号收藏、评论回复、H5 和地图代理。它是供熟人使用的自托管预览服务。
+为 Android 1.x 提供账号、备份恢复、发现、账号收藏、评论回复、H5 和地图代理。它是供熟人使用的自托管服务。
 
 ## 启动
 
@@ -34,7 +34,7 @@ python -m desktop_server.backup --source /实际数据目录 --output /另一块
 
 ## 验证
 
-`GET /api/v2/status` 应返回 JSON 和 `appVersion: 0.16.2`。未登录访问 `/api/v2/records/owned` 应返回迹忆的 401 JSON；无效分享返回 404。
+`GET /api/v2/status` 应返回 JSON 和 `appVersion: 1.0.0`。未登录访问 `/api/v2/records/owned` 应返回迹忆的 401 JSON；无效分享返回 404。
 
 ```sh
 python -m unittest discover -s desktop_server -p "test_*.py"

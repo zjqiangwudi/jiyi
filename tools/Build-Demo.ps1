@@ -40,7 +40,7 @@ try {
     New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
     $versionLine = Get-Content -LiteralPath (Join-Path $sourceDirectory 'pubspec.yaml') | Where-Object { $_ -match '^version:' } | Select-Object -First 1
     if ($versionLine -notmatch '^version:\s*([0-9]+\.[0-9]+\.[0-9]+)') { throw '无法读取版本号。' }
-    $apkPath = Join-Path $outputDirectory ('迹忆-Demo-' + $Matches[1] + '.apk')
+    $apkPath = Join-Path $outputDirectory ('jiyi-android-v' + $Matches[1] + '.apk')
     Copy-Item -LiteralPath (Join-Path $buildPath 'build\app\outputs\flutter-apk\app-release.apk') -Destination $apkPath -Force
     Get-Item -LiteralPath $apkPath | Select-Object FullName,Length
     Get-FileHash -LiteralPath $apkPath -Algorithm SHA256

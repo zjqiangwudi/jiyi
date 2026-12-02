@@ -4,12 +4,13 @@
   <p><strong>把走过的路，和路上的一刻放在一起。</strong></p>
   <p>面向熟人小圈子的自托管 Android 徒步记录与照片手记：本地记录轨迹与沿途瞬间，私密备份到自己的电脑或 NAS，再按需选择内容分享给朋友。</p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.16.2-406647" alt="Version 0.16.2">
+    <img src="https://img.shields.io/badge/version-1.0.0-406647" alt="Version 1.0.0">
     <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
     <img src="https://img.shields.io/badge/client-Flutter%20%7C%20Android%207.0%2B-3ddc84" alt="Android 7.0+">
     <img src="https://img.shields.io/badge/server-Python%203.11%2B%20%7C%20Docker-3776ab" alt="Python / Docker">
   </p>
   <p>
+    <a href="https://github.com/zjqiangwudi/jiyi/releases">下载安装包 (Releases)</a> ·
     <a href="#界面预览">界面预览</a> ·
     <a href="#核心功能">核心功能</a> ·
     <a href="#外部密钥与第三方服务配置">外部密钥配置</a> ·
@@ -19,7 +20,7 @@
   </p>
 </div>
 
-> **项目状态**：当前版本为 **Android `0.16.2` / 电脑与 NAS 服务 `0.16.2`**（公开 Demo 预览阶段）。项目**不提供官方托管社区、不内置任何作者个人 API Key、也没有上架应用商店**；每位部署者使用自己的服务器与第三方服务凭据，数据留在自己的设备上。
+> **项目状态**：当前版本为 **Android `1.0.0` / 电脑与 NAS 服务 `1.0.0`**。项目**不提供官方托管社区、不内置任何作者个人 API Key、也没有上架应用商店**；每位部署者使用自己的服务器与第三方服务凭据，数据留在自己的设备上。最新预编译 APK 与服务端包可直接前往 [GitHub Releases](https://github.com/zjqiangwudi/jiyi/releases) 下载。
 
 ---
 

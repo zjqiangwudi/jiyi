@@ -418,7 +418,7 @@ def create_app(directory: Path, public_url="", lan_url="", amap_config: AmapConf
     @app.get("/api/v2/status")
     def status():
         pub = current_public_url()
-        return {"version": 2, "appVersion": "0.16.2", "instanceId": store.instance_id, "setupRequired": store.one("SELECT id FROM users LIMIT 1") is None,
+        return {"version": 2, "appVersion": "1.0.0", "instanceId": store.instance_id, "setupRequired": store.one("SELECT id FROM users LIMIT 1") is None,
                 "external": bool(pub), "publicBaseUrl": pub, "lanBaseUrl": lan_url,
                 "videoAvailable": shutil.which("ffmpeg") is not None, "mapProvider":"amap", "mapConfigured":maps.configured}
 
