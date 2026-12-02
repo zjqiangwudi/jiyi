@@ -1,0 +1,13 @@
+*
+!desktop_server/
+!desktop_server/**
+!Dockerfile
+!compose.yaml
+**/__pycache__/
+**/data/
+**/.env
+**/*.sqlite3*
+**/test_*
+**/private-config.json
+**/private-config.next
+**/device-settings.json

@@ -1,0 +1,3 @@
+# Legacy example only: 0.14+ builds do NOT read this file.
+# Install the APK, then enter your key in 我的 -> 地图配置.
+AMAP_ANDROID_KEY=

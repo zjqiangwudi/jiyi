@@ -1,0 +1,9 @@
+<resources>
+    <string name="shortcut_start">添加徒步组件</string>
+    <string name="shortcut_moment">添加记一刻组件</string>
+    <string name="shortcut_discovery">添加发现组件</string>
+    <string name="widget_start_label">迹忆 · 开始徒步</string><string name="widget_start_description">点一下开始徒步，已有记录时直接返回当前徒步</string>
+    <string name="widget_moment_label">迹忆 · 记一刻</string><string name="widget_moment_description">快速打开拍照与文字打卡</string>
+    <string name="widget_discovery_label">迹忆 · 发现与快捷操作</string><string name="widget_discovery_description">圈内路线照片轮播，也能开始徒步或记一刻</string>
+    <style name="WidgetEntryTheme" parent="@android:style/Theme.Translucent.NoTitleBar"><item name="android:windowDisablePreview">true</item><item name="android:windowBackground">@android:color/transparent</item></style>
+</resources>

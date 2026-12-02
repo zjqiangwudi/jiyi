@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp" android:background="@drawable/widget_panel">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_jiyi" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/widget_brand" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:gravity="center_vertical" android:text="圈内发现" android:textColor="#183C2B" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/widget_refresh_button" android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center" android:text="刷新" android:textSize="11sp" android:textColor="#406647" android:contentDescription="打开 App 刷新圈内发现"/>
+        <TextView android:id="@+id/widget_next_button" android:layout_width="52dp" android:layout_height="match_parent" android:gravity="center" android:text="换一条" android:textSize="11sp" android:textColor="#406647" android:contentDescription="下一条发现"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:layout_marginBottom="10dp" android:background="@drawable/widget_photo_placeholder" android:clipToOutline="true">
+        <AdapterViewFlipper android:id="@+id/widget_flipper" android:layout_width="match_parent" android:layout_height="match_parent" android:autoStart="false" android:animateFirstView="false"/>
+        <LinearLayout android:id="@+id/widget_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="下一次，去这里" android:textColor="#FFF6E8" android:textSize="17sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="点这里连接 NAS 并刷新发现" android:textColor="#DCE8D6" android:textSize="11sp" android:gravity="center"/>
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal">
+        <TextView android:id="@+id/widget_start_button" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:background="@drawable/widget_quick_background" android:text="开始徒步" android:textColor="#FFF6E8" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/widget_moment_button" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="10dp" android:gravity="center" android:background="@drawable/widget_action_background" android:text="记一刻" android:textColor="#183C2B" android:textSize="13sp" android:textStyle="bold"/>
+    </LinearLayout>
+</LinearLayout>

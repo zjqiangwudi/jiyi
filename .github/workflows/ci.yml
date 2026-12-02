@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    name: Flutter Analyze & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  server:
+    name: Python Server Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: desktop_server/requirements-lock.txt
+      - name: Install FFmpeg for video tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install server dependencies
+        run: python -m pip install -r desktop_server/requirements-lock.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s desktop_server -p "test_*.py" -v
+
+  docker:
+    name: Docker Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build server image
+        run: docker build -t jiyi-server:ci .
+
+  hygiene:
+    name: Secret & Config Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify no real credentials or private files are committed
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, sys
+
+          forbidden_files = {
+              '.env', 'amap.properties', 'key.properties', 'local.properties',
+              'amap-web.env', 'private-config.json', 'device-settings.json',
+          }
+          patterns = [
+              re.compile(rb'\bsk-[A-Za-z0-9_-]{24,}'),
+              re.compile(rb'^[ \t]*(AMAP_ANDROID_KEY|AMAP_WEB_KEY|AMAP_WEB_SECURITY_CODE)[ \t]*=[ \t]*[0-9a-fA-F]{32}[ \t]*\r?$', re.M),
+              re.compile(rb'^[ \t]*DEEPSEEK_API_KEY[ \t]*=[ \t]*[A-Za-z0-9_-]{12,}[ \t]*\r?$', re.M),
+          ]
+          errors = []
+          root = Path('.')
+          for p in root.rglob('*'):
+              if not p.is_file() or '.git' in p.parts:
+                  continue
+              if p.name in forbidden_files:
+                  errors.append(f'Forbidden file present: {p}')
+                  continue
+              if p.suffix.lower() in {'.png', '.jpg', '.jpeg', '.jar', '.apk', '.zip', '.svg'}:
+                  continue
+              data = p.read_bytes()
+              for pat in patterns:
+                  if pat.search(data):
+                      errors.append(f'Potential credential matched in {p}')
+          if errors:
+              print('\n'.join(errors), file=sys.stderr)
+              sys.exit(1)
+          print('Credential hygiene check passed.')
+          PY

@@ -1,0 +1,9 @@
+# Copy to android/key.properties for signed release APK builds.
+# NEVER commit android/key.properties or your .jks / .keystore files!
+# Generate a keystore with:
+#   keytool -genkey -v -keystore android/jiyi-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias jiyi
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=jiyi
+# Relative paths resolve against the android/ directory; absolute paths are also supported.
+storeFile=jiyi-release.jks

@@ -1,0 +1,11 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="add_hike_widget" android:enabled="true" android:icon="@drawable/ic_walk_notification" android:shortcutShortLabel="@string/shortcut_start">
+        <intent android:action="app.jiyi.ADD_START_WIDGET" android:targetPackage="app.jiyi.jiyi_demo" android:targetClass="app.jiyi.jiyi_demo.WidgetShortcutActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="add_moment_widget" android:enabled="true" android:icon="@drawable/ic_widget_moment" android:shortcutShortLabel="@string/shortcut_moment">
+        <intent android:action="app.jiyi.ADD_MOMENT_WIDGET" android:targetPackage="app.jiyi.jiyi_demo" android:targetClass="app.jiyi.jiyi_demo.WidgetShortcutActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="add_discovery_widget" android:enabled="true" android:icon="@drawable/ic_jiyi_monochrome" android:shortcutShortLabel="@string/shortcut_discovery">
+        <intent android:action="app.jiyi.ADD_DISCOVERY_WIDGET" android:targetPackage="app.jiyi.jiyi_demo" android:targetClass="app.jiyi.jiyi_demo.WidgetShortcutActivity" />
+    </shortcut>
+</shortcuts>

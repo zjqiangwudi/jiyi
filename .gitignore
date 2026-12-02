@@ -1,0 +1,83 @@
+# Miscellaneous
+.local/
+.qa/
+.workbuddy/
+录制素材/
+/设计预览/
+/游戏/
+/share_server/
+/上线成本测算.md
+/产品方案.md
+/开源发布说明.md
+/录屏演示提纲.md
+/视频录制准备.md
+/assets/START_BOOTSTRAP_LICENSE.txt
+/assets/START_BOOTSTRAP_README.md
+**/演示账号-勿入镜.txt
+**/首次设置码.txt
+**/private-config.json
+**/private-config.next
+**/device-settings.json
+/assets/build_demo_assets.py
+.env
+.env.*
+!.env.example
+**/data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.jks
+*.keystore
+*.p12
+*.pem
+google-services.json
+**/key.properties
+**/local.properties
+/android/amap.properties
+/assets/map/
+交付/
+__pycache__/
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
